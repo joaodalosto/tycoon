@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="https://img.magnific.com/vetores-premium/icone-da-santa-cruz-crista-com-raios-de-sol_995012-21.jpg?semt=ais_hybrid&w=740&q=80" type="image/jpeg">
+    <link rel="stylesheet" href="index.css">
+    <title>Minhas Criatividades - Conta</title>
+</head>
+<body>
+    <!-- Imagens decorativas fixas no fundo -->
+    <img src="images1.jpg" alt="Imagem decorativa lateral esquerda" class="esquerda">
+    <img src="images1.jpg" alt="Imagem decorativa lateral direita" class="direita">
+    <img src="images.jpg" alt="Imagem decorativa central" class="centro">
+
+    <!-- Cabeçalho e navegação compartilhada entre as 4 páginas -->
+    <header class="topo-site">
+        <span class="logo-site">Minhas Criatividades</span>
+        <nav aria-label="Navegação principal">
+            <ul class="menu-navegacao">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="login.html""aria-current="page">Conta</a></li>
+                <li><a href="new.html">Novidades</a></li>
+                <li><a href="produto.html">Produtos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo principal da página -->
+    <main class="conteudo-principal">
+        <section aria-label="Acesso por matrícula">
+            <article class="caixa-galaxia">
+                <div class="caixa-galaxia"</div>
+                <h1>Conta</h1>
+                    <form id="form-matricula" onsubmit="verificarMatricula(event)">
+                        <label for="matricula">Matrícula</label>
+                        <input
+                            type="text"
+                            name="matricula"
+                            id="matricula"
+                            placeholder="Informe sua matrícula..."
+                            required
+                            autofocus
+                        >
+                        <button type="submit" class="btn-enviar">Enviar</button>
+                    </form>
+                    <p id="mensagem-erro" role="alert"></p>
+                </div>
+
+                <!-- Mensagem exibida após acertar a matrícula -->
+                <div id="mensagem-sucesso" hidden>
+                    <h1>Você acabou de entrar!</h1>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Rodapé compartilhado entre as 4 páginas -->
+    <footer class="rodape-site">
+        <p>&copy; 2026 Minhas Criatividades — Projeto Web</p>
+    </footer>
+
+    <script>
+        function verificarMatricula(event) {
+            // Evita o recarregamento padrão da página ao enviar o formulário
+            event.preventDefault();
+
+            const matriculaDigitada = document.getElementById("matricula").value.trim();
+            const matriculaCorreta = "26100107";
+            const mensagemErro = document.getElementById("mensagem-erro");
+            const painelMatricula = document.getElementById("caixa-galaxia");
+            const mensagemSucesso = document.getElementById("mensagem-sucesso");
+
+            if (matriculaDigitada === matriculaCorreta) {
+                mensagemErro.textContent = "";
+                painelMatricula = true;
+                mensagemSucesso.hidden = false;
+            } else {
+                mensagemErro.textContent = "Matrícula incorreta! Tente novamente.";
+            }
+        }
+    </script>
+</body>
+</html>

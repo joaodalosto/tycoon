@@ -1,0 +1,151 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Evita barra de rolagem horizontal */
+}
+
+body {
+    padding-left: 120px;  /* Empurra apenas o texto do meio */
+  padding-right: 120px;
+  box-sizing: border-box;
+    position: relative;
+    min-height: 100vh;
+    background-color: grey;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+h1 {
+    color: white;
+    margin-bottom: 20px;
+    right: 100px;
+}
+
+
+
+img {
+  min-height: 100vh;
+  margin: 0;
+  /* Cria uma margem interna para o texto central nunca ficar por baixo das imagens laterais */
+  position: fixed;      /* Prende na tela */
+  top: 0;
+  left: auto;
+  width: 200px;         /* Largura da faixa lateral */
+  height: 100vh;        /* Estica do topo (0) até a base da tela (100vh) */
+  object-fit: fill;     /* Força a imagem única a esticar de ponta a ponta sem cortar */
+  pointer-events: none; /* Não atrapalha cliques */
+  z-index: -1;    
+}
+
+.esquerda {
+  left: 0;              /* Cola na borda esquerda */
+}
+
+.direita {
+  right: 0;             /* Cola na borda direita */
+  transform: scaleX(-1); /* Espelha a segunda imagem para ficar simétrica (apague esta linha se não quiser espelhar) */
+}
+
+
+/* Configuração compartilhada pelas 3 imagens decorativas */
+.esquerda,
+.direita,
+.centro {
+  position: fixed;
+  top: 0;
+  height: 100vh;        /* Estica de cima a baixo */
+  object-fit: fill;     /* Estica sem repetir */
+  display: block;
+  pointer-events: none; /* Não atrapalha cliques */
+  z-index: -1;          /* Fica atrás de todos os textos */
+}
+
+.centro {
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza perfeitamente no meio da tela */
+  width: 900px;
+  height: 400px;             /* Ajuste a largura da faixa central como preferir */               /* Dica: reduz um pouco a força da imagem para não dificultar a leitura do texto */
+}
+
+/* Estilo sofisticado com tema Galáxia para a div */
+.caixa-galaxia {
+    position: relative;
+    width: 340px;
+    margin: 50px auto;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Fundo de nébula roxa com estrelas feitas puramente em CSS */
+    background: 
+        radial-gradient(1.5px 1.5px at 20% 30%, #ffffff, transparent),
+        radial-gradient(2px 2px at 75% 20%, #e0aaff, transparent),
+        radial-gradient(1px 1px at 40% 70%, #ffffff, transparent),
+        radial-gradient(2px 2px at 85% 80%, #c77dff, transparent),
+        radial-gradient(1.5px 1.5px at 15% 85%, #ffffff, transparent),
+        radial-gradient(circle at top left, rgba(157, 78, 221, 0.55), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(60, 9, 108, 0.9), transparent 70%),
+        linear-gradient(135deg, #10002b 0%, #240046 50%, #3c096c 100%);
+
+    /* Borda luminosa e sombra profunda */
+    border: 1px solid rgba(199, 125, 255, 0.4);
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(157, 78, 221, 0.4),
+        inset 0 0 20px rgba(224, 170, 255, 0.15);
+    
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+/* Título com brilho estelar */
+.caixa-galaxia h1 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff, #e0aaff, #c77dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(199, 125, 255, 0.6));
+}
+
+/* Texto "Matrícula" */
+.caixa-galaxia label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: #e0aaff;
+    font-weight: 600;
+}
+
+/* Campo de digitação translúcido */
+.caixa-galaxia input {
+    width: 85%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(199, 125, 255, 0.4);
+    background: rgba(16, 0, 43, 0.6);
+    color: #ffffff;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.caixa-galaxia input::placeholder {
+    color: rgba(224, 170, 255, 0.5);
+}
+
+/* Brilho roxo neon ao clicar no campo */
+.caixa-galaxia input:focus {
+    border-color: #e0aaff;
+    box-shadow: 0 0 15px rgba(199, 125, 255, 0.7);
+    background: rgba(36, 0, 70, 0.8);
+}

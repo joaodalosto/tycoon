@@ -1,0 +1,286 @@
+/* Reset básico e controle de largura */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #18122b;
+    color: #ffffff;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+img {
+  min-height: 100vh;
+  margin: 0;
+  /* Cria uma margem interna para o texto central nunca ficar por baixo das imagens laterais */
+  position: fixed;      /* Prende na tela */
+  top: 0;
+  left: auto;
+  width: 200px;         /* Largura da faixa lateral */
+  height: 100vh;        /* Estica do topo (0) até a base da tela (100vh) */
+  object-fit: fill;     /* Força a imagem única a esticar de ponta a ponta sem cortar */
+  pointer-events: none; /* Não atrapalha cliques */
+  z-index: -1;    
+}
+
+.esquerda {
+  left: 0;              /* Cola na borda esquerda */
+}
+
+.direita {
+  right: 0;             /* Cola na borda direita */
+  transform: scaleX(-1); /* Espelha a segunda imagem para ficar simétrica (apague esta linha se não quiser espelhar) */
+}
+
+
+/* Configuração compartilhada pelas 3 imagens decorativas */
+.esquerda,
+.direita,
+.centro {
+  position: fixed;
+  top: 0;
+  height: 100vh;        /* Estica de cima a baixo */
+  object-fit: fill;     /* Estica sem repetir */
+  display: block;
+  pointer-events: none; /* Não atrapalha cliques */
+  z-index: -1;          /* Fica atrás de todos os textos */
+}
+
+.centro {
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza perfeitamente no meio da tela */
+  width: 900px;
+  height: 400px;             /* Ajuste a largura da faixa central como preferir */               /* Dica: reduz um pouco a força da imagem para não dificultar a leitura do texto */
+}
+
+
+/* Cabeçalho e navegação interna */
+.topo-site {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    background: rgba(16, 0, 43, 0.88);
+    border-bottom: 1px solid rgba(199, 125, 255, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+.logo-site {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e0aaff;
+}
+
+.menu-navegacao {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-navegacao a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.menu-navegacao a:hover,
+.menu-navegacao a[aria-current="page"] {
+    background-color: #7b2cbf;
+    color: #ffffff;
+}
+
+/* Área principal centralizada */
+.conteudo-principal {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 16px;
+}
+
+/* Caixa temática de galáxia */
+.caixa-galaxia {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: #ffffff;
+    background:
+        radial-gradient(1.5px 1.5px at 20% 30%, #ffffff, transparent),
+        radial-gradient(2px 2px at 75% 20%, #e0aaff, transparent),
+        radial-gradient(1px 1px at 40% 70%, #ffffff, transparent),
+        radial-gradient(2px 2px at 85% 80%, #c77dff, transparent),
+        radial-gradient(1.5px 1.5px at 15% 85%, #ffffff, transparent),
+        radial-gradient(circle at top left, rgba(157, 78, 221, 0.55), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(60, 9, 108, 0.9), transparent 70%),
+        linear-gradient(135deg, #10002b 0%, #240046 50%, #3c096c 100%);
+    border: 1px solid rgba(199, 125, 255, 0.4);
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(157, 78, 221, 0.4),
+        inset 0 0 20px rgba(224, 170, 255, 0.15);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+.caixa-galaxia h1 {
+    margin: 0 0 25px;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ffffff, #e0aaff, #c77dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(199, 125, 255, 0.6));
+}
+
+.caixa-galaxia label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: #e0aaff;
+    font-weight: 600;
+}
+
+.caixa-galaxia input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(199, 125, 255, 0.4);
+    background: rgba(16, 0, 43, 0.6);
+    color: #ffffff;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.caixa-galaxia input[type="text"]::placeholder {
+    color: rgba(224, 170, 255, 0.55);
+}
+
+.caixa-galaxia input[type="text"]:focus {
+    border-color: #e0aaff;
+    box-shadow: 0 0 15px rgba(199, 125, 255, 0.7);
+    background: rgba(36, 0, 70, 0.85);
+}
+
+.caixa-galaxia .btn-enviar {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7b2cbf, #9d4edd, #5a189a);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.5);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.caixa-galaxia .btn-enviar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(224, 170, 255, 0.8);
+}
+
+#mensagem-erro {
+    margin: 14px 0 0;
+    min-height: 20px;
+    font-size: 0.9rem;
+    color: #ff758f;
+    text-shadow: 0 0 8px rgba(255, 117, 143, 0.6);
+}
+
+.rodape-site {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    text-align: center;
+    background-color: #10002b;
+    color: #e0aaff;
+    z-index: 10;
+}
+
+/* Responsividade para tablets e celulares */
+@media (max-width: 900px) {
+    .esquerda,
+    .direita {
+        width: 90px;
+    }
+
+    .centro {
+        height: 260px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topo-site {
+        justify-content: center;
+        padding: 12px 16px;
+    }
+
+    .esquerda,
+    .direita {
+        display: none;
+    }
+
+    .centro {
+        height: 200px;
+    }
+
+    .caixa-galaxia {
+        padding: 28px 20px;
+    }
+
+    .caixa-galaxia h1 {
+        font-size: 1.6rem;
+    }
+}
+
+.rodape-site {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    text-align: center;
+    background-color: #10002b;
+    color: #e0aaff;
+    z-index: 10;
+}
+
+[hidden] {
+    display: none !important;
+}

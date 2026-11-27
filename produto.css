@@ -1,0 +1,294 @@
+/* Reset básico e controle de largura */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #18122b;
+    color: #ffffff;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+img {
+  min-height: 100vh;
+  margin: 0;
+  /* Cria uma margem interna para o texto central nunca ficar por baixo das imagens laterais */
+  position: fixed;      /* Prende na tela */
+  top: 0;
+  left: auto;
+  width: 200px;         /* Largura da faixa lateral */
+  height: 100vh;        /* Estica do topo (0) até a base da tela (100vh) */
+  object-fit: fill;     /* Força a imagem única a esticar de ponta a ponta sem cortar */
+  pointer-events: none; /* Não atrapalha cliques */
+  z-index: -1;    
+}
+
+.esquerda {
+  left: 0;              /* Cola na borda esquerda */
+}
+
+.direita {
+  right: 0;             /* Cola na borda direita */
+  transform: scaleX(-1); /* Espelha a segunda imagem para ficar simétrica (apague esta linha se não quiser espelhar) */
+}
+
+
+/* Configuração compartilhada pelas 3 imagens decorativas */
+.esquerda,
+.direita,
+.centro {
+  position: fixed;
+  top: 0;
+  height: 100vh;        /* Estica de cima a baixo */
+  object-fit: fill;     /* Estica sem repetir */
+  display: block;
+  pointer-events: none; /* Não atrapalha cliques */
+  z-index: -1;          /* Fica atrás de todos os textos */
+}
+
+.centro {
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza perfeitamente no meio da tela */
+  width: 900px;
+  height: 400px;             /* Ajuste a largura da faixa central como preferir */               /* Dica: reduz um pouco a força da imagem para não dificultar a leitura do texto */
+}
+
+/* Cabeçalho e navegação interna */
+.topo-site {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    background: rgba(16, 0, 43, 0.88);
+    border-bottom: 1px solid rgba(199, 125, 255, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+.logo-site {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e0aaff;
+}
+
+.menu-navegacao {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-navegacao a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.menu-navegacao a:hover,
+.menu-navegacao a[aria-current="page"] {
+    background-color: #7b2cbf;
+    color: #ffffff;
+}
+
+/* Área principal centralizada */
+.conteudo-principal {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 16px;
+}
+
+
+.Painel {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;         /* Quebra linha em telas menores */
+    justify-content: center; /* Centraliza as divs na linha */
+    align-items: center;     /* Alinha verticalmente entre si */
+    gap: 20px;
+    position: relative;
+    width: 50%;
+    height: 650px;
+    padding: 100px 100px;
+    border-radius: 20px;
+    color: #ffffff;
+    background:
+        radial-gradient(1.5px 1.5px at 20% 30%, #ffffff, transparent),
+        radial-gradient(2px 2px at 75% 20%, #e0aaff, transparent),
+        radial-gradient(1px 1px at 40% 70%, #ffffff, transparent),
+        radial-gradient(2px 2px at 85% 80%, #c77dff, transparent),
+        radial-gradient(1.5px 1.5px at 15% 85%, #ffffff, transparent),
+        radial-gradient(circle at top left, rgba(157, 78, 221, 0.55), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(60, 9, 108, 0.9), transparent 70%),
+        linear-gradient(135deg, #10002b 0%, #240046 50%, #3c096c 100%);
+    border: 1px solid rgba(199, 125, 255, 0.4);
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.7),
+        0 0 25px rgba(157, 78, 221, 0.4),
+        inset 0 0 20px rgba(224, 170, 255, 0.15);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+}
+
+.Painel, h1 {
+    font-size: 3.5rem;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  /* Múltiplas sombras criam a profundidade da luz neon */
+  text-shadow: 
+    0 0 7px #fff,
+    0 0 15px #e040fb,   /* Magenta neon */
+    0 0 30px #aa00ff,   /* Roxo galáxia */
+    0 0 50px #00e5ff,   /* Ciano cósmico */
+    0 0 80px #6200ea;   /* Brilho externo profundo */
+}
+
+.Painel, h2 {
+     font-size: 2.2rem;
+  /* Gradiente com cores de nebulosa */
+  background: linear-gradient(90deg, #00f2fe 0%, #a166ab 50%, #ff007f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  
+  /* Brilho externo usando drop-shadow (funciona melhor com texto transparente) */
+  filter: drop-shadow(0 0 8px rgba(161, 102, 171, 0.7)) 
+          drop-shadow(0 0 18px rgba(0, 242, 254, 0.5));
+}
+
+.aizen {
+    display: flex;
+    flex-direction: column; /* Empilha de cima para baixo: primeiro o h3, depois a img */
+    align-items: center;    /* Centraliza (use flex-start se quiser alinhado à esquerda) */
+    gap: 10px;
+    position: relative;
+    object-fit: contain;
+    width: 200px;
+    height: 200px;
+    margin-right: 700px;
+    object-position:top;
+    margin: 0;
+}
+
+h3 {
+    position: static;       /* Anula qualquer position: fixed ou absolute herdado */
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+}
+
+.crisol {
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Empilha de cima para baixo: primeiro o h3, depois a img */
+    align-items: center;    /* Centraliza (use flex-start se quiser alinhado à esquerda) */
+    gap: 10px;
+    position: ;
+    object-fit: contain;
+    width: 200px;
+    height: 200px;
+    margin-left: 600px;
+    object-position:top;
+    margin: 0;
+}
+
+.bluelock {
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Empilha de cima para baixo: primeiro o h3, depois a img */
+    align-items: center;    /* Centraliza (use flex-start se quiser alinhado à esquerda) */
+    gap: 10px;
+    position: ;
+    object-fit: contain;
+    width: 200px;
+    height: 200px;
+    margin-left: 600px;
+    object-position:top;
+    margin: 0;
+}
+
+.wesker {
+     position: relative;
+    display: flex;
+    flex-direction: column; /* Empilha de cima para baixo: primeiro o h3, depois a img */
+    align-items: center;    /* Centraliza (use flex-start se quiser alinhado à esquerda) */
+    gap: 10px;
+    position: ;
+    object-fit: contain;
+    width: 200px;
+    height: 200px;
+    margin-left: 600px;
+    object-position:top;
+    margin: 0;
+}
+
+.rodape-site {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    text-align: center;
+    background-color: #10002b;
+    color: #e0aaff;
+    z-index: 10;
+}
+
+/* Responsividade para tablets e celulares */
+@media (max-width: 900px) {
+    .esquerda,
+    .direita {
+        width: 90px;
+    }
+
+    .centro {
+        height: 260px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topo-site {
+        justify-content: center;
+        padding: 12px 16px;
+    }
+
+    .esquerda,
+    .direita {
+        display: none;
+    }
+
+    .centro {
+        height: 200px;
+    }
+
+    .Painel {
+        padding: 28px 20px;
+    }
+
+    .Painel h1 {
+        font-size: 1.6rem;
+    }
+}

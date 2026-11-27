@@ -1,0 +1,248 @@
+/* Reset básico e controle de largura */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #18122b;
+    color: #ffffff;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+
+h1 {
+    color: white;
+    margin-bottom: 20px;
+    right: 100px;
+}
+
+p {
+    color: white;
+}
+
+
+
+
+.esquerda {
+  left: 0;              /* Cola na borda esquerda */
+}
+
+.direita {
+  right: 0;             /* Cola na borda direita */
+  transform: scaleX(-1); /* Espelha a segunda imagem para ficar simétrica (apague esta linha se não quiser espelhar) */
+}
+
+
+/* Configuração compartilhada pelas 3 imagens decorativas */
+.esquerda,
+.direita,
+.centro {
+  position: fixed;
+  top: 0;
+  height: 100vh;        /* Estica de cima a baixo */
+  object-fit: fill;     /* Estica sem repetir */
+  display: block;
+  pointer-events: none; /* Não atrapalha cliques */
+  z-index: -1;          /* Fica atrás de todos os textos */
+}
+
+.centro {
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza perfeitamente no meio da tela */
+  width: 900px;
+  height: 400px;             /* Ajuste a largura da faixa central como preferir */               /* Dica: reduz um pouco a força da imagem para não dificultar a leitura do texto */
+}
+
+/* Cartão elegante para a div.inicio */
+.inicio {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 500px;
+    max-width: 720px;
+    margin: 60px auto;
+    padding: 36px 40px;
+    border-radius: 22px;
+    box-sizing: border-box;
+    color: #f8f7ff;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Fundo elegante escuro com brilho suave e efeito de vidro */
+    background:
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.22), transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.18), transparent 55%),
+        linear-gradient(145deg, rgba(24, 18, 43, 0.92), rgba(14, 11, 28, 0.96));
+    border: 1px solid rgba(216, 180, 254, 0.28);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+/* Título refinado */
+.inicio h1 {
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(216, 180, 254, 0.2);
+}
+
+/* Linha que coloca o parágrafo e a imagem lado a lado */
+
+
+/* Adaptação para telas menores */
+@media (max-width: 640px) {
+    .inicio {
+        margin: 32px 16px;
+        padding: 26px 22px;
+    }
+
+    .inicio h1 {
+        font-size: 1.7rem;
+    }
+
+    .conteudo-inicio {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .imagem-inicio {
+        width: 100%;
+        height: 190px;
+    }
+}
+
+/* Cabeçalho e navegação interna */
+.topo-site {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    background: rgba(16, 0, 43, 0.88);
+    border-bottom: 1px solid rgba(199, 125, 255, 0.35);
+    backdrop-filter: blur(8px);
+}
+
+.logo-site {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #e0aaff;
+}
+
+.menu-navegacao {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-navegacao a {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.menu-navegacao a:hover,
+.menu-navegacao a[aria-current="page"] {
+    background-color: #7b2cbf;
+    color: #ffffff;
+}
+
+/* Área principal centralizada */
+.conteudo-principal {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 16px;
+}
+
+
+.rodape-site {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    text-align: center;
+    background-color: #10002b;
+    color: #e0aaff;
+    z-index: 10;
+}
+
+
+/* Linha que mantém o parágrafo e a imagem pequena lado a lado */
+.conteudo-inicio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+/* Parágrafo com leitura confortável */
+.conteudo-inicio p {
+    flex: 1;
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #e2dcf5;
+}
+
+.rodape-site {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px 20px;
+    text-align: center;
+    background-color: #10002b;
+    color: #e0aaff;
+    z-index: 10;
+}
+.rodape-site {
+    text-align: center;
+    padding: 14px 20px;
+    font-size: 0.88rem;
+    color: #e0aaff;
+    background: rgba(16, 0, 43, 0.88);
+    border-top: 1px solid rgba(199, 125, 255, 0.25);
+.gunsnroses {
+    position: relative;
+    display: flex;
+    flex-direction: column; /* Empilha de cima para baixo: primeiro o h3, depois a img */
+    align-items: center;    /* Centraliza (use flex-start se quiser alinhado à esquerda) */
+    gap: 10px;
+    object-fit: contain;
+    width: 800%;
+    height: 800%;
+    margin-right: 600%;
+    object-position:top;
+    margin: 0;
+}
